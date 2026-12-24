@@ -3,7 +3,7 @@
 api-docs-generator-ai-mcp - Generate OpenAPI specs from descriptions."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json
 import time
