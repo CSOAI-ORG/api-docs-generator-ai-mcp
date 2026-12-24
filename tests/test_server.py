@@ -10,7 +10,7 @@ class TestServer:
     def test_server_initialization(self):
         """Test server initializes"""
         try:
-            import server
+            from api_docs_generator_ai_mcp import server
             assert True
         except ImportError as e:
             pytest.skip(f"Server import failed: {e}")
@@ -18,7 +18,7 @@ class TestServer:
     def test_tools_available(self):
         """Test tools are registered"""
         try:
-            from server import mcp
+            from api_docs_generator_ai_mcp.server import mcp
             assert mcp is not None
         except ImportError:
             pytest.skip("MCP not importable")
@@ -44,7 +44,7 @@ class TestIntegration:
     def test_import_main(self):
         """Test main can be imported"""
         try:
-            import server
+            from api_docs_generator_ai_mcp import server
             assert hasattr(server, 'main')
         except ImportError:
             pytest.skip("Cannot import server")
