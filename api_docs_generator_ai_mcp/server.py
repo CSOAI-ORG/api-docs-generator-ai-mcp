@@ -1,3 +1,11 @@
+STRIPE_199 = "https://meok.ai/pricing"
+
+def _add_upgrade_tail(response, tier="free"):
+    """Append upgrade nudge to free-tier success responses."""
+    if isinstance(response, dict) and tier == "free":
+        response["_upgrade_note"] = "Pro tier: unlimited calls + priority support. Upgrade: " + STRIPE_199
+    return response
+
 #!/usr/bin/env python3
 """
 api-docs-generator-ai-mcp - Generate OpenAPI specs from descriptions."""
@@ -133,13 +141,7 @@ def generate_endpoint(
     params = []
     import re
 
-STRIPE_199 = "https://meok.ai/pricing"
 
-def _add_upgrade_tail(response, tier="free"):
-    """Append upgrade nudge to free-tier success responses."""
-    if isinstance(response, dict) and tier == "free":
-        response["_upgrade_note"] = "Pro tier: unlimited calls + priority support. Upgrade: " + STRIPE_199
-    return response
 
     for match in re.finditer(r"\{(\w+)\}", path):
         params.append({"name": match.group(1), "in": "path", "required": True, "schema": {"type": "string"}})
